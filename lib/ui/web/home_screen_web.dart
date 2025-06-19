@@ -1,0 +1,289 @@
+import 'package:flutter/material.dart';
+import 'package:portfolio/route/routes.dart';
+import 'package:portfolio/ui/web/widgets/contact_form_web.dart';
+import 'package:portfolio/ui/web/widgets/tabs_web.dart';
+import 'package:portfolio/ui/widgets/Sans.dart';
+import 'package:portfolio/ui/widgets/SansBold.dart';
+import 'package:portfolio/ui/widgets/animated_card.dart';
+import 'package:portfolio/ui/widgets/components.dart';
+
+class HomeScreenWeb extends StatelessWidget {
+  const HomeScreenWeb({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    var heightDevice = MediaQuery.of(context).size.height;
+    var widthDevice = MediaQuery.of(context).size.width;
+    return Scaffold(
+      drawer: Drawer(
+        backgroundColor: Colors.white,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircleAvatar(
+              radius: 72.0,
+              backgroundColor: Colors.tealAccent,
+              child: CircleAvatar(
+                radius: 70.0,
+                backgroundColor: Colors.white,
+                backgroundImage: AssetImage("assets/images/image.png"),
+              ),
+            ),
+            SizedBox(height: 15.0),
+            SansBold(text: "Dashatar", size: 30.0),
+            SizedBox(height: 15.0),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                urlLauncher(
+                  "assets/images/instagram.svg",
+                  "https://instagram.com",
+                ),
+                urlLauncher("assets/images/twitter.svg", "https://x.com"),
+                urlLauncher("assets/images/github.svg", "https://github.com"),
+              ],
+            ),
+          ],
+        ),
+      ),
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        // elevation: 0.0,
+        iconTheme: const IconThemeData(size: 25.0, color: Colors.black),
+        title: const Row(
+          children: [
+            Spacer(flex: 3),
+            TabsWeb(title: "Home", route: Routes.home),
+            Spacer(),
+            TabsWeb(title: "About", route: Routes.about),
+            Spacer(),
+            TabsWeb(title: "Blog", route: Routes.blog),
+            Spacer(),
+            TabsWeb(title: "Contact", route: Routes.contact),
+            Spacer(),
+            TabsWeb(title: "Work", route: Routes.work),
+            Spacer(),
+          ],
+        ),
+      ),
+
+      body: ListView(
+        children: [
+          //First section
+          SizedBox(
+            height: heightDevice - 56,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.tealAccent,
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(20.0),
+                          topRight: Radius.circular(20.0),
+                          bottomRight: Radius.circular(20.0),
+                        ),
+                      ),
+                      padding: EdgeInsets.symmetric(
+                        vertical: 10.0,
+                        horizontal: 20.0,
+                      ),
+                      child: SansBold(text: "Hello, I'm", size: 15),
+                    ),
+                    SizedBox(height: 15.0),
+                    SansBold(text: "Dashatar", size: 55.0),
+                    Sans(text: 'Flutter developer', size: 30.0),
+                    SizedBox(height: 15.0),
+                    Row(
+                      children: [
+                        Icon(Icons.email),
+                        SizedBox(width: 20.0),
+                        Sans(text: "dash@gmail.com", size: 15.0),
+                      ],
+                    ),
+                    SizedBox(height: 10.0),
+                    Row(
+                      children: [
+                        Icon(Icons.call),
+                        SizedBox(width: 20.0),
+                        Sans(text: "+959 000 000 000", size: 15.0),
+                      ],
+                    ),
+                    SizedBox(height: 10.0),
+                    Row(
+                      children: [
+                        Icon(Icons.location_pin),
+                        SizedBox(width: 20.0),
+                        Sans(text: "Flutter @ Dart", size: 15.0),
+                      ],
+                    ),
+                  ],
+                ),
+                CircleAvatar(
+                  radius: 147.0,
+                  backgroundColor: Colors.tealAccent,
+                  child: CircleAvatar(
+                    radius: 143.0,
+                    backgroundColor: Colors.black,
+                    child: CircleAvatar(
+                      radius: 140.0,
+                      backgroundColor: Colors.white,
+                      backgroundImage: AssetImage(
+                        "assets/images/image-circle.png",
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          //Second section
+          //
+          SizedBox(
+            height: heightDevice / 1.5,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Image.asset("assets/images/web.jpg", height: widthDevice / 1.9),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SansBold(text: "About me", size: 40.0),
+                    SizedBox(height: 15.0),
+                    Sans(
+                      text:
+                          "Hello, I'm myname I specialize in flutter development",
+                      size: 15.0,
+                    ),
+                    Sans(
+                      text:
+                          "I strive to ensure astounding performance with state of",
+                      size: 15.0,
+                    ),
+                    Sans(
+                      text:
+                          "the art security for Android, Ios, Web, Mac, Linux and Windows",
+                      size: 15.0,
+                    ),
+                    SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: Colors.tealAccent,
+                              style: BorderStyle.solid,
+                              width: 2.0,
+                            ),
+                            borderRadius: BorderRadius.circular(5.0),
+                          ),
+                          padding: EdgeInsets.all(7.0),
+                          child: Sans(text: "Flutter", size: 15),
+                        ),
+                        SizedBox(width: 7.0),
+                        Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: Colors.tealAccent,
+                              style: BorderStyle.solid,
+                              width: 2.0,
+                            ),
+                            borderRadius: BorderRadius.circular(5.0),
+                          ),
+                          padding: EdgeInsets.all(7.0),
+                          child: Sans(text: "Firebase", size: 15),
+                        ),
+                        SizedBox(width: 7.0),
+                        Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: Colors.tealAccent,
+                              style: BorderStyle.solid,
+                              width: 2.0,
+                            ),
+                            borderRadius: BorderRadius.circular(5.0),
+                          ),
+                          padding: EdgeInsets.all(7.0),
+                          child: Sans(text: "Android", size: 15),
+                        ),
+                        SizedBox(width: 7.0),
+                        Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: Colors.tealAccent,
+                              style: BorderStyle.solid,
+                              width: 2.0,
+                            ),
+                            borderRadius: BorderRadius.circular(5.0),
+                          ),
+                          padding: EdgeInsets.all(7.0),
+                          child: Sans(text: "Ios", size: 15),
+                        ),
+                        SizedBox(width: 7.0),
+                        Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: Colors.tealAccent,
+                              style: BorderStyle.solid,
+                              width: 2.0,
+                            ),
+                            borderRadius: BorderRadius.circular(5.0),
+                          ),
+                          padding: EdgeInsets.all(7.0),
+                          child: Sans(text: "Windows", size: 15),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+
+          //Third section
+          //
+          SizedBox(
+            height: heightDevice / 1.3,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                SansBold(text: "What I do?", size: 40),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    AnimatedCard(
+                      imagePath: "assets/images/webL.png",
+                      text: "Web development",
+                    ),
+                    AnimatedCard(
+                      imagePath: "assets/images/app.png",
+                      text: "App development",
+                      fit: BoxFit.contain,
+                      reverse: true,
+                    ),
+                    AnimatedCard(
+                      imagePath: "assets/images/firebase.png",
+                      text: "Back-end development",
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+
+          //Four section
+          //
+          SizedBox(height: heightDevice, child: ContactFormWeb()),
+        ],
+      ),
+    );
+  }
+}
